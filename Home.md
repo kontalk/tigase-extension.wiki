@@ -1,0 +1,1 @@
+This is the XMPP server behind Kontalk. You can run it on your own by following [this tutorial](How-to-setup-a-local-server) (**WARNING**: basic Linux server administrator skills required).
