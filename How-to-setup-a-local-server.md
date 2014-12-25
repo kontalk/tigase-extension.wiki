@@ -50,4 +50,42 @@ The name of the file must match the host name you will use as the XMPP host for 
 
 ## Configuration ##
 
-TODO
+A default configuration file can be found in `etc/init.properties`. Things you need to modify:
+
+* `sess-man/plugins-conf/fingerprint` - fingerprint of your newly created GPG key
+* `sess-man/plugins-conf/network-domain` - your network name (WARNING: this is not the host name!)
+* `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider` - registration provider (see section *Registration*)
+* `c2s/clientCertCA` - path to the PEM trusted certificate chain for client authentication
+* `--virt-hosts` - host name of the XMPP service
+* Various `db-uri` parameters all pointing to the same database
+
+## Registration ##
+
+Registration is already enabled in the configuration template, but you need to choose a provider. It can be configured in `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider`. Available providers are:
+
+* `NexmoProvider` - uses [Nexmo](https://nexmo.com/) to send SMS messages
+* `AndroidEmulatorProvider` - uses adb to send SMS messages to an emulator
+
+Configuration parameters for the Nexmo provider are already in the configuration template. For the Android emulator provider, you need to configure a new parameter `device` (you may overwrite the username parameter and remove the password) with the emulator device ID (e.g. device-5554).
+
+To disable registration (which makes your server pretty much useless), remove:
+
+```
++kontalk:jabber:iq:register
+```
+
+from the `--sm-plugins` directive.
+
+## Push notifications ##
+
+First of all, enable push support in the server by adding:
+
+```
++kontalk:push:legacy
+```
+
+to `--sm-plugins` (it should already be there).
+
+Edit the `push/gcm-projectid` parameter with the Google developer console project ID and `push/gcm-apikey` with the API key.
+
+To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class-1` and the push plugin in `--sm-plugins`.
