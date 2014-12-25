@@ -15,7 +15,8 @@ This tutorial will help you setup a working instance of a Kontalk XMPP server. Y
 ## Download sources ##
 
 You can download source code directly from git repository:
-```
+
+```shell
 git clone https://github.com/kontalk/tigase-utils.git
 git clone https://github.com/kontalk/tigase-server.git
 git clone https://github.com/kontalk/gnupg-for-java.git
@@ -24,7 +25,7 @@ git clone https://github.com/kontalk/tigase-extension.git
 
 Run the following command for each one of the repository, respecting the above order:
 
-```
+```shell
 mvn install
 ```
 
@@ -42,7 +43,7 @@ The GNUPGHOME variable can be configured in a script later.
 
 Create a SSL certificate which will be used for STARTTLS. You can generate a self-signed certificate or request one from a CA. Save the private key and certificate chain in PEM format and concatenate it together:
 
-```
+```shell
 cat certificate.pem privatekey.pem >hostname.pem
 ```
 
