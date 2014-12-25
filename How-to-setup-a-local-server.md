@@ -114,6 +114,10 @@ Edit JAVA_OPTIONS in `etc/tigase.conf` by adding this at the end:
 -Djava.library.path=~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/
 ```
 
+If you chose not to use the standard GnuPG keychain path, you can configure it in etc/tigase.conf as well by adding its environment variable `GNUPGHOME`.
+
+For other environment variables needed to Tigase please refer to Tigase documentation.
+
 ## Running ##
 
 Position your shell in the `tigase-server` directory and run:
