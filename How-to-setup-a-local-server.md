@@ -66,7 +66,7 @@ Registration is already enabled in the configuration template, but you need to c
 * `NexmoProvider` - uses [Nexmo](https://nexmo.com/) to send SMS messages
 * `AndroidEmulatorProvider` - uses adb to send SMS messages to an emulator
 
-Configuration parameters for the Nexmo provider are already in the configuration template. For the Android emulator provider, you need to configure a new parameter `device` (you may overwrite the username parameter and remove the password) with the emulator device ID (e.g. device-5554).
+Configuration parameters for the Nexmo provider are already in the configuration template. For the Android emulator provider, you need to configure a new parameter `device` (you may rename the username parameter and remove the password) with the emulator device ID (e.g. device-5554).
 
 To disable registration (which makes your server pretty much useless), remove:
 
