@@ -9,7 +9,8 @@ This tutorial will help you setup a working instance of a Kontalk XMPP server. Y
 ## Dependencies ##
 
 * MySQL server >= 5.x
-* ...
+* JDK >= 1.7
+* everything else Tigase needs :)
 
 ## Download sources ##
 
@@ -46,7 +47,6 @@ cat certificate.pem privatekey.pem >hostname.pem
 ```
 
 The name of the file must match the host name you will use as the XMPP host for your server.
-
 
 ## Configuration ##
 
@@ -122,7 +122,7 @@ For other environment variables needed to Tigase please refer to Tigase document
 
 Position your shell in the `tigase-server` directory and run:
 
-```
+```shell
 scripts/tigase.sh start etc/tigase.conf
 ```
 
