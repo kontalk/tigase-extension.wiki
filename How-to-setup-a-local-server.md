@@ -89,3 +89,37 @@ to `--sm-plugins` (it should already be there).
 Edit the `push/gcm-projectid` parameter with the Google developer console project ID and `push/gcm-apikey` with the API key.
 
 To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class-1` and the push plugin in `--sm-plugins`.
+
+## Before first start ##
+
+The first start requires some manual operations, namely you need to create symlinks for some dependencies.
+
+Starting from `tigase-server` working directory:
+
+```shell
+cd jars
+ln -s ~/.m2/repository/org/kontalk/tigase-extension/0.0.1-SNAPSHOT/tigase-extension-0.0.1-SNAPSHOT.jar
+ln -s ~/.m2/repository/tigase/tigase-server/7.0.0-SNAPSHOT/tigase-server-7.0.0-SNAPSHOT.jar
+ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4-SNAPSHOT/tigase-utils-3.4.4-SNAPSHOT.jar
+ln -s ~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/gnupg-for-java-0.2-pre-SNAPSHOT.jar
+ln -s ~/tigase-extension/lib/nexmo-sdk.jar
+ln -s ~/tigase-extension/lib/gcm-server.jar
+```
+
+The last two commands are needed only if you enabled registration with Nexmo and push notifications.
+
+Edit JAVA_OPTIONS in `etc/tigase.conf` by adding this at the end:
+
+```
+-Djava.library.path=~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/
+```
+
+## Running ##
+
+Position your shell in the `tigase-server` directory and run:
+
+```
+scripts/tigase.sh start etc/tigase.conf
+```
+
+Tigase will fork in the background and start logging in the `logs` directory.
