@@ -92,7 +92,7 @@ To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class
 
 ## File upload support ##
 
-The file upload component (already activated in the configuration template using `KontalkLegacyFileUploadComponent`) will be using the fileserver component of the old XMPP server until a replacement will be implemented.
+The file upload component (already activated in the configuration template using `KontalkLegacyFileUploadComponent`) will be using the fileserver component of the old XMPP server until a replacement is implemented.
 
 Clone the old XMPP server repository:
 
