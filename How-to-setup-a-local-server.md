@@ -90,6 +90,19 @@ Edit the `push/gcm-projectid` parameter with the Google developer console projec
 
 To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class-1` and the push plugin in `--sm-plugins`.
 
+## File upload support ##
+
+The file upload component (already activated in the configuration template using `KontalkLegacyFileUploadComponent`) will be using the fileserver component of the old XMPP server until a replacement will be implemented.
+
+Clone the old XMPP server repository:
+
+```
+git clone https://github.com/kontalk/xmppserver.git
+```
+
+Edit fileserver.conf and set the `host` and `network` parameters with the same value of the domain name you chose as the virtual host for Tigase. Edit also the `fingerprint` parameters with the fingerprint of the server PGP key used in Tigase.
+For more information on the other parameters, have a look at the [old wiki page](https://github.com/kontalk/xmppserver/wiki/How-to-setup-a-local-server#file-server).
+
 ## Before first start ##
 
 The first start requires some manual operations, namely you need to create symlinks for some dependencies.
