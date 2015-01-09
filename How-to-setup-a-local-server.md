@@ -115,8 +115,8 @@ ln -s ~/.m2/repository/org/kontalk/tigase-extension/0.0.1-SNAPSHOT/tigase-extens
 ln -s ~/.m2/repository/tigase/tigase-server/7.0.0-SNAPSHOT/tigase-server-7.0.0-SNAPSHOT.jar
 ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4-SNAPSHOT/tigase-utils-3.4.4-SNAPSHOT.jar
 ln -s ~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/gnupg-for-java-0.2-pre-SNAPSHOT.jar
-ln -s ~/tigase-extension/lib/nexmo-sdk.jar
-ln -s ~/tigase-extension/lib/gcm-server.jar
+ln -s ../../tigase-extension/lib/nexmo-sdk.jar
+ln -s ../../tigase-extension/lib/gcm-server.jar
 ```
 
 The last two commands are needed only if you enabled registration with Nexmo and push notifications.
