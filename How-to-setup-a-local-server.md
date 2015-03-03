@@ -49,24 +49,25 @@ The name of the file must match the host name you will use as the XMPP host for 
 
 ## Configuration ##
 
-A default configuration file can be found in `etc/init.properties`. Things you need to modify:
+A default configuration file can be found in `etc/init.properties`. For general Tigase configuration, you can refer to its documentation. For Kontalk specific usage, here is a list of parameters you have to modify:
 
 * `sess-man/plugins-conf/fingerprint` - fingerprint of your newly created GPG key
 * `sess-man/plugins-conf/network-domain` - your network name (WARNING: this is not the host name!)
 * `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider` - registration provider (see section *Registration*)
-* `c2s/clientCertCA` - path to the PEM trusted certificate chain for client authentication
-* `--virt-hosts` - host name of the XMPP service
+* `c2s/clientCertCA` - path to the PEM trusted certificate chain for client authentication (dummy: won't be used, but it needs to be a valid list of concatenated certificate)
 * Various `db-uri` parameters all pointing to the same database
+* `upload/uri` - URL to your Fileserver component (see section *File upload support*)
 
 ## Registration ##
 
-Registration is already enabled in the configuration template, but you need to choose a provider. It can be configured in `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider`. Available providers are:
+Registration is already enabled in default configuration, using the adb to send SMS messages to an Android emulator. If you want real SMS verification, you need to choose a provider. It can be configured in `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider`. Available providers are:
 
 * `NexmoSMSProvider` - uses [Nexmo](https://nexmo.com/) to manually send SMS messages
 * `NexmoVerifyProvider.java` uses [Nexmo](https://nexmo.com/) verification API
 * `AndroidEmulatorProvider` - uses adb to send SMS messages to an emulator
 
-Configuration parameters for the Nexmo provider are already in the configuration template. For the Android emulator provider, you need to configure a new parameter `device` (you may rename the username parameter and remove the password) with the emulator device ID (e.g. device-5554).
+For providers backed by Nexmo, you need to configure two other additional parameters, namely `username` and `password` with Nexmo API key and API secret respectively.
+For Nexmo verification API provider, one more parameter called `brand` must have value "Kontalk".
 
 To disable registration (which makes your server pretty much useless), remove:
 
@@ -84,11 +85,19 @@ First of all, enable push support in the server by adding:
 +kontalk:push:legacy
 ```
 
-to `--sm-plugins` (it should already be there).
+to `--sm-plugins`.
 
-Edit the `push/gcm-projectid` parameter with the Google developer console project ID and `push/gcm-apikey` with the API key.
+Then add these other parameters at the end:
 
-To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class-1` and the push plugin in `--sm-plugins`.
+```
+--comp-name-2=push
+--comp-class-2=org.kontalk.xmppserver.KontalkLegacyPushComponent
+push/gcm-projectid=GCM-PROJECTID
+push/gcm-apikey=GCM-API-KEY
+push/db-uri=DB-URI
+```
+
+`push/db-uri` should be the same value as other parameters with the same name.
 
 ## File upload support ##
 
@@ -100,8 +109,14 @@ Clone the Fileserver repository:
 git clone https://github.com/kontalk/fileserver.git
 ```
 
-Edit fileserver.conf and set the `host` and `network` parameters with the same value of the domain name you chose as the virtual host for Tigase. Edit also the `fingerprint` parameters with the fingerprint of the server PGP key used in Tigase.
-For more information on the other parameters, have a look at the [old wiki page](https://github.com/kontalk/xmppserver/wiki/How-to-setup-a-local-server#file-server).
+The fileserver component is a very basic file uploader designed to work with a Kontalk server. Its configuration file fileserver.conf is a JSON file with C++ block comments allowed.
+
+Edit fileserver.conf and set the `host` and `network` parameters with the same value of the domain name you chose as the virtual host for Tigase (`--virt-hosts` in Tigase configuration). Edit also the `fingerprint` parameters with the fingerprint of the PGP server key used for Tigase.
+
+The `storage` section holds the configuration for the actual storage driver. The only available implementation is `DiskFileStorage`, accepting the path where to store uploaded files as the only parameter.
+
+The `upload` section can be used to configure accepted MIME types (`accept_content`), max file size (`max_size`, in bytes), and the URL returned to the client after the upload. This must match an address visible to the client (`upload/uri` in Tigase configuration), because that URL will be used by clients to download the uploaded file later (that is, by the message recipient).
+
 
 ## Before first start ##
 
@@ -113,9 +128,9 @@ Starting from `tigase-server` working directory:
 
 ```shell
 cd jars
-ln -s ~/.m2/repository/org/kontalk/tigase-extension/0.0.1-SNAPSHOT/tigase-extension-0.0.1-SNAPSHOT.jar
-ln -s ~/.m2/repository/tigase/tigase-server/7.0.0-SNAPSHOT/tigase-server-7.0.0-SNAPSHOT.jar
-ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4-SNAPSHOT/tigase-utils-3.4.4-SNAPSHOT.jar
+ln -s ~/.m2/repository/org/kontalk/tigase-extension/1.0-alpha2-SNAPSHOT/tigase-extension-1.0-alpha2-SNAPSHOT.jar
+ln -s ~/.m2/repository/tigase/tigase-server/7.0.0/tigase-server-7.0.0.jar
+ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4/tigase-utils-3.4.4.jar
 ln -s ~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/gnupg-for-java-0.2-pre-SNAPSHOT.jar
 ln -s ../../tigase-extension/lib/nexmo-sdk.jar
 ln -s ../../tigase-extension/lib/gcm-server.jar
@@ -129,7 +144,7 @@ Edit JAVA_OPTIONS in `etc/tigase.conf` by adding this at the end:
 -Djava.library.path=~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT
 ```
 
-If you chose not to use the standard GnuPG keychain path, you can configure it in the same file as well by adding a line for its environment variable `GNUPGHOME`.
+If you chose to not use the standard GnuPG keychain path, you can configure it in the same file as well by adding a line for its environment variable `GNUPGHOME`.
 
 For other environment variables needed to Tigase please refer to Tigase documentation.
 
