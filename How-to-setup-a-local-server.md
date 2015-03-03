@@ -67,7 +67,7 @@ Registration is already enabled in default configuration, using the adb to send 
 * `AndroidEmulatorProvider` - uses adb to send SMS messages to an emulator
 
 For providers backed by Nexmo, you need to configure two other additional parameters, namely `username` and `password` with Nexmo API key and API secret respectively.
-For Nexmo verification API provider, one more parameter called `brand` must have value "Kontalk".
+For Nexmo verification API provider, one more parameter called `brand` should have value "Kontalk" (it will appear in the verification SMS text).
 
 To disable registration (which makes your server pretty much useless), remove:
 
