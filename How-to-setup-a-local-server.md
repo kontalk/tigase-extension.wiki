@@ -16,7 +16,6 @@ This tutorial will help you setup a working instance of a Kontalk XMPP server. Y
 You can download source code directly from git repository:
 
 ```shell
-git clone https://github.com/kontalk/tigase-utils.git
 git clone https://github.com/kontalk/tigase-server.git
 git clone https://github.com/kontalk/gnupg-for-java.git
 git clone https://github.com/kontalk/tigase-extension.git
@@ -63,7 +62,8 @@ A default configuration file can be found in `etc/init.properties`. Things you n
 
 Registration is already enabled in the configuration template, but you need to choose a provider. It can be configured in `sess-man/plugins-conf/kontalk\:jabber\:iq\:register/provider`. Available providers are:
 
-* `NexmoProvider` - uses [Nexmo](https://nexmo.com/) to send SMS messages
+* `NexmoSMSProvider` - uses [Nexmo](https://nexmo.com/) to manually send SMS messages
+* `NexmoVerifyProvider.java` uses [Nexmo](https://nexmo.com/) verification API
 * `AndroidEmulatorProvider` - uses adb to send SMS messages to an emulator
 
 Configuration parameters for the Nexmo provider are already in the configuration template. For the Android emulator provider, you need to configure a new parameter `device` (you may rename the username parameter and remove the password) with the emulator device ID (e.g. device-5554).
@@ -92,12 +92,12 @@ To disable GCM support, remove all `push/` lines, `--comp-name-1`, `--comp-class
 
 ## File upload support ##
 
-The file upload component (already activated in the configuration template using `KontalkLegacyFileUploadComponent`) will be using the fileserver component of the old XMPP server until a replacement is implemented.
+The file upload component (already activated in the configuration template using `KontalkLegacyFileUploadComponent`) will be using the Fileserver component.
 
-Clone the old XMPP server repository:
+Clone the Fileserver repository:
 
 ```
-git clone https://github.com/kontalk/xmppserver.git
+git clone https://github.com/kontalk/fileserver.git
 ```
 
 Edit fileserver.conf and set the `host` and `network` parameters with the same value of the domain name you chose as the virtual host for Tigase. Edit also the `fingerprint` parameters with the fingerprint of the server PGP key used in Tigase.
@@ -108,6 +108,8 @@ For more information on the other parameters, have a look at the [old wiki page]
 The first start requires some manual operations, namely you need to create symlinks for some dependencies.
 
 Starting from `tigase-server` working directory:
+
+> **TODO** base everything on the stable releases now that 7.0.0 is out
 
 ```shell
 cd jars
