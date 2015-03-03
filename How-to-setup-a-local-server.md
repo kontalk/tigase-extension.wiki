@@ -124,8 +124,6 @@ The first start requires some manual operations, namely you need to create symli
 
 Starting from `tigase-server` working directory:
 
-> **TODO** base everything on the stable releases now that 7.0.0 is out
-
 ```shell
 cd jars
 ln -s ~/.m2/repository/org/kontalk/tigase-extension/1.0-alpha2-SNAPSHOT/tigase-extension-1.0-alpha2-SNAPSHOT.jar
