@@ -1,0 +1,1 @@
+TODO list stuff required for linking (Nexmo verify API brand name, ...)
