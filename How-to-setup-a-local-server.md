@@ -140,6 +140,8 @@ ln -s ../../tigase-extension/lib/gcm-server.jar
 
 The last two commands are needed only if you enabled registration with Nexmo and push notifications.
 
+> **NOTE**: utf8mb4 MySQL encoding is not supported by the bundled MySQL connector in Tigase distribution. Please update it to the latest one from http://dev.mysql.com/downloads/connector/j/ and replace the current one in the jars folder.
+
 Edit JAVA_OPTIONS in `etc/tigase.conf` by adding this at the end:
 
 ```
