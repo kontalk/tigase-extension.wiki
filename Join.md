@@ -1,1 +1,13 @@
-TODO list stuff required for linking (Nexmo verify API brand name, ...)
+In order to join a network, you need to configure some other parameters to some predefined values.
+
+## Registration
+
+If you use Nexmo verify API for registration (NexmoVerifyProvider) you must set the `brand` parameter to the network brand name. For example, the kontalk.net network requires this value to be "Kontalk":
+
+```
+sess-man/plugins-conf/kontalk\:jabber\:iq\:register/brand=Kontalk
+```
+
+## Server list
+
+Every server needs to know the current list of all servers in the network and which of them are active or not. You can request a list of all the servers to any of the other servers' administrators. Some automatic method will be implemented in the future.
