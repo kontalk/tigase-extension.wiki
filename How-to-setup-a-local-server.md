@@ -31,11 +31,15 @@ mvn install
 
 The standard procedure for installing the Tigase database schema can be used, however you also have to run the scripts `data/registration.sql` if you plan to support registration and `data/push.sql` if you plan to support push notifications.
 
+You also need to execute the script `data/network.sql` which will create a *servers* table that you will need to fill later.
+
 ## Create GPG key ##
 
 Create a GPG key for both signing and encrypting, and remove its passphrase after creating it. Take note of the key fingerprint, you will need it.
 I strongly suggest to create a local keychain instead of using the one in your home directory. However, if you created a user just for Kontalk, you might want to use the user's default keychain in `~/.gnupg`.
 The GNUPGHOME variable can be configured in a script later.
+
+Now go to the database and insert a row in the *servers* database with the fingerprint of the key you've just created and the XMPP service host name of your server, with the enabled field set to 1.
 
 ## Create SSL certificate ##
 
