@@ -29,9 +29,9 @@ mvn install
 
 ## Create database ##
 
-The standard procedure for installing the Tigase database schema can be used, however you also have to run the scripts `data/registration.sql` if you plan to support registration and `data/push.sql` if you plan to support push notifications.
+The standard procedure for installing the Tigase database schema can be used, however you also have to run the script `data/network.sql` which will create a *servers* table that you will need to fill later.
 
-You also need to execute the script `data/network.sql` which will create a *servers* table that you will need to fill later.
+There are other scripts to execute, such as `data/registration.sql` if you plan to support registration and `data/push.sql` if you plan to support push notifications.
 
 ## Create GPG key ##
 
