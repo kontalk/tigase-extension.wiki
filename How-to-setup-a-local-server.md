@@ -21,7 +21,14 @@ git clone https://github.com/kontalk/gnupg-for-java.git
 git clone https://github.com/kontalk/tigase-extension.git
 ```
 
-Run the following command for each one of the repository, respecting the above order:
+Run the following commands first:
+
+```shell
+cd tigase-server/modules/master
+mvn install
+```
+
+After successful execution of the above commands, go back up to the old path and run the following command for each one of the repositories (including tigase-server), respecting the above order:
 
 ```shell
 mvn install
