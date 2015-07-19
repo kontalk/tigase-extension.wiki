@@ -137,8 +137,8 @@ Starting from `tigase-server` working directory:
 
 ```shell
 cd jars
-ln -s ~/.m2/repository/org/kontalk/tigase-extension/1.0-alpha2-SNAPSHOT/tigase-extension-1.0-alpha2-SNAPSHOT.jar
-ln -s ~/.m2/repository/tigase/tigase-server/7.0.0/tigase-server-7.0.0.jar
+ln -s ../../tigase-extension/target/tigase-extension-1.0-alpha3-SNAPSHOT.jar
+ln -s ../target/tigase-server.jar
 ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4/tigase-utils-3.4.4.jar
 ln -s ~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/gnupg-for-java-0.2-pre-SNAPSHOT.jar
 ln -s ../../tigase-extension/lib/nexmo-sdk.jar
