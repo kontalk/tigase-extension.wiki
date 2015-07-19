@@ -141,6 +141,9 @@ ln -s ../../tigase-extension/target/tigase-extension-1.0-alpha3-SNAPSHOT.jar
 ln -s ../target/tigase-server.jar
 ln -s ~/.m2/repository/tigase/tigase-utils/3.4.4/tigase-utils-3.4.4.jar
 ln -s ~/.m2/repository/org/gnupg/gnupg-for-java/0.2-pre-SNAPSHOT/gnupg-for-java-0.2-pre-SNAPSHOT.jar
+ln -s ~/.m2/repository/org/bouncycastle/bcpg-jdk15on/1.51/bcpg-jdk15on-1.51.jar
+ln -s ~/.m2/repository/org/bouncycastle/bcpkix-jdk15on/1.51/bcpkix-jdk15on-1.51.jar
+ln -s ~/.m2/repository/org/bouncycastle/bcprov-jdk15on/1.51/bcprov-jdk15on-1.51.jar
 ln -s ../../tigase-extension/lib/nexmo-sdk.jar
 ln -s ../../tigase-extension/lib/gcm-server.jar
 ```
