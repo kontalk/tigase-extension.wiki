@@ -7,6 +7,7 @@ This tutorial will help you setup a working instance of a Kontalk XMPP server. Y
 ## Dependencies ##
 
 * MySQL server >= 5.x
+* GnuPG >= 2.1.5
 * GPGPME >= 1.4
 * JDK >= 1.7
 * everything else Tigase needs :)
