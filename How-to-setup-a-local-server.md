@@ -1,4 +1,4 @@
-> This tutorial is deprecated and will be updated and moved into the kontalk-tigase repository soon.
+> This tutorial is deprecated and will be updated and moved into the tigase-kontalk repository soon.
 
 **WARNING** this tutorial is NOT for newbies. Linux system administrator skills are required. Also, it takes for granted concepts like GPG keys and SSL certificates, which are assumed to be known by the reader.
 
